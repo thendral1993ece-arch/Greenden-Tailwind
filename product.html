@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenden - Products</title>
+    <!-- Tailwind CSS CDN link -->
+      <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 1. Responsive Navbar (Uses FLEX) -->
+    <nav class="bg-green-100 p-3 flex items-center justify-between shadow-xl sticky top-0 z-10">
+        <h1 class="text-2xl">GREENDEN</h1>
+        <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+            class="w-6 h-6 md:hidden cursor-pointer">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <ul class="hidden md:flex gap-5 text-gray-600">
+            <li><a class="hover:underline hover:text-black" href="index.html">Home</a></li>
+            <li><a class="hover:underline hover:text-black" href="product.html">Products</a></li>
+            <li><a class="hover:underline hover:text-black" href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. Search Header Section (Uses FLEX-COL) -->
+    <section class="flex flex-col items-center justify-center p-4">
+        <h1 class="text-3xl font-bold mt-6">Our Products</h1>
+        <input id="search" type="text" placeholder="Search for a Product..."
+            class="border border-black p-2 mt-4 w-4/5 max-w-2xl focus:outline-none">
+    </section>
+
+    <!-- 3. Products Section (Uses GRID for layout + FLEX inside each card) -->
+    <section class="p-6">
+        <div id="product-container" class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+
+            <!-- Product 1 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Best Seller_1.png" alt="Cactus Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Cactus Plant</h1>
+                <p class="text-gray-700">$20</p>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Best Seller_2.png" alt="Snake Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Snake Plant</h1>
+                <p class="text-gray-700">$60</p>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Best Seller_3.png" alt="Spider Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Spider Plant</h1>
+                <p class="text-gray-700">$75</p>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Best Seller_4.png" alt="Lilly Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Lilly Plant</h1>
+                <p class="text-gray-700">$100</p>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Rose.png" alt="Rose Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Rose Plant</h1>
+                <p class="text-gray-700">$25</p>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Aloe Vera.png" alt="Aloe Vera Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Aloe Vera Plant</h1>
+                <p class="text-gray-700">$40</p>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Hibiscus Rose.png" alt="Hibiscus Rose"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Hibiscus Rose</h1>
+                <p class="text-gray-700">$35</p>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card flex flex-col items-center text-center">
+                <img src="./images/Money Plant.png" alt="Money Plant"
+                    class="hover:shadow-xl transform hover:-translate-y-2 transition duration-300 w-44 h-52 object-cover">
+                <h1 class="mt-2 font-medium">Money Plant</h1>
+                <p class="text-gray-700">$50</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Footer Section (Uses FLEX-COL) -->
+    <section class="bg-green-100 p-10 mt-10 flex flex-col gap-5">
+        <h1 class="text-4xl font-bold">Greenden</h1>
+        <p>We offer you a wide range of Artificial and natural flowers</p>
+        <p>&copy; 2026 Greenden. All rights reserved.</p>
+    </section>
+
+    <!-- Live Search Filter Script (Preserves 'flex' when showing matched cards) -->
+    <script>
+        const searchInput = document.getElementById("search");
+        const productCards = document.querySelectorAll(".product-card");
+
+        searchInput.addEventListener("keyup", function () {
+            const query = searchInput.value.toUpperCase();
+
+            productCards.forEach(function (card) {
+                const productName = card.querySelector("h1").textContent.toUpperCase();
+                if (productName.includes(query)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
+
